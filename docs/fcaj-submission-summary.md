@@ -64,6 +64,8 @@ Số bước khớp với sơ đồ kiến trúc (file `.xml` nộp kèm).
 
 ## Additional (Optional)
 
+**Demo:** video quay bot chạy trên stack `dev`: https://drive.google.com/file/d/1LqFof3vr4xUeyGN2_QK-jv6sJrC5pUKM/view?usp=sharing
+
 **Kết quả đo (eval cuối 24/11/2026, 134 mẫu có nhãn):**
 
 | Tiêu chí | Mục tiêu | Kết quả |
