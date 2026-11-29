@@ -107,6 +107,6 @@ Giả định **3.000 lượt kiểm tra/tháng** (văn bản và ảnh). Dịch
 - 2.250 lượt gọi LLM giả định 25% lượt đi fast path hoặc cache (chưa kiểm chứng); nếu mọi lượt đều gọi LLM thì Bedrock ≈ 2,7 USD/tháng.
 - Bảng chưa gồm thuế (hoá đơn thật có thêm ≈ 10%).
 
-**Đối chiếu chi phí thật (01–25/11/2026, chủ yếu là traffic eval và test của nhóm):** tài khoản dev ≈ 0,09 USD (AWS Budgets, không gồm Bedrock); tài khoản chạy Bedrock 3,93 USD theo Cost Explorer (3,57 USD Bedrock + 0,36 USD thuế).
+**Đối chiếu chi phí thật (01–25/11/2026, chủ yếu là traffic eval và test của nhóm):** tài khoản dev ≈ 0,09 USD usage (Cost Explorer, không gồm Bedrock; credit của tài khoản trừ hết nên số phải trả là 0 USD); tài khoản chạy Bedrock 3,96 USD theo Cost Explorer (3,59 USD Bedrock + 0,36 USD thuế + 0,01 USD phí API Cost Explorer). Số kiểm lại ngày 29/11; lần kiểm 25/11 ra 3,93 USD vì một phần usage của ngày 25/11 được ghi nhận sau lần kiểm đầu.
 
 **Tối ưu chi phí:** không có chi phí cố định (không VPC/NAT, API Gateway, OpenSearch, GPU); AI local-first nên OCR, embedding, luật không tốn token; fast path và cache; kill switch `CONFIG#global/FLAGS` tắt judge LLM hoặc nhận ảnh không cần deploy; rate limit theo người dùng; S3 tự xoá `donated/` sau 30 ngày; budget action tự chặn Bedrock khi account Bedrock vượt 10 USD/tháng (AWS Budgets cập nhật vài lần mỗi ngày nên có thể vượt mức một ít trước khi chặn).
